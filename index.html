@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#211C20">
+    <title>Наші вечори ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="site-header">
+            <div class="heart">♡</div>
+            <h1>Наші вечори</h1>
+            <p class="subtitle">
+                Трохи відвертості. Трохи сміливості. Більше нас.
+            </p>
+        </header>
+
+        <!-- ГОЛОВНА -->
+        <section class="screen active" id="homeScreen">
+            <div class="card">
+                <h2>Вечір удвох починається тут</h2>
+
+                <label for="playerName">Твоє ім'я</label>
+                <input id="playerName" maxlength="25"
+                       placeholder="Наприклад, Анастасія">
+
+                <button id="createRoom">Створити гру</button>
+
+                <div class="separator">або</div>
+
+                <label for="roomCode">Код кімнати</label>
+                <input id="roomCode" maxlength="6"
+                       inputmode="numeric"
+                       placeholder="Шестизначний код">
+
+                <button id="joinRoom" class="secondary">
+                    Приєднатися за кодом
+                </button>
+
+                <p id="homeMessage" class="message"></p>
+            </div>
+        </section>
+
+        <!-- ОЧІКУВАННЯ -->
+        <section class="screen" id="waitingScreen">
+            <div class="card">
+                <div class="heart">♡</div>
+                <h2>Ваша кімната створена</h2>
+
+                <p class="description">
+                    Надішли цей код другому гравцю:
+                </p>
+
+                <div class="room-code" id="displayRoomCode">
+                    ------
+                </div>
+
+                <button id="copyRoomCode" class="secondary">
+                    Скопіювати код
+                </button>
+
+                <p id="waitingMessage" class="message">
+                    Очікуємо другого гравця...
+                </p>
+
+                <div class="players">
+                    <div class="player-status" id="playerOneStatus">
+                        ♡ Перший гравець
+                    </div>
+                    <div class="player-status" id="playerTwoStatus">
+                        ♡ Другий гравець — очікуємо
+                    </div>
+                </div>
+
+                <button id="startGame" disabled>
+                    Почати гру
+                </button>
+
+                <button id="backHome" class="text-button">
+                    Повернутися
+                </button>
+            </div>
+        </section>
+
+        <!-- ВИБІР КАТЕГОРІЙ -->
+        <section class="screen" id="setupScreen">
+            <div class="card">
+                <h2>Оберіть ваш вечір</h2>
+                <p class="description">
+                    Виберіть одну або декілька категорій.
+                </p>
+
+                <div id="categoryList" class="category-list"></div>
+
+                <div class="adult-consent">
+                    <label class="check-label">
+                        <input type="checkbox" id="adultConsent">
+                        <span>Ми обоє погоджуємося на запитання 18+</span>
+                    </label>
+                </div>
+
+                <label for="questionCount">Кількість запитань</label>
+                <select id="questionCount">
+                    <option value="5">5 запитань</option>
+                    <option value="10">10 запитань</option>
+                    <option value="15">15 запитань</option>
+                    <option value="20" selected>20 запитань</option>
+                    <option value="30">30 запитань</option>
+                </select>
+
+                <p id="setupMessage" class="message"></p>
+
+                <button id="confirmSetup">
+                    Почати вечір ❤️
+                </button>
+            </div>
+        </section>
+
+        <!-- ГРА -->
+        <section class="screen" id="gameScreen">
+            <div class="card">
+                <div class="game-top">
+                    <span id="questionProgress">Запитання 1</span>
+                    <span id="matchScore">Збіги: 0</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+
+                <p id="questionCategory" class="question-category"></p>
+
+                <h2 id="questionText">
+                    Тут буде ваше запитання
+                </h2>
+
+                <p id="answerInstruction" class="description">
+                    Оберіть свою відповідь.
+                </p>
+
+                <div id="answerOptions" class="answer-options"></div>
+
+                <div class="custom-answer">
+                    <label for="customAnswer">
+                        Або напишіть свій варіант
+                    </label>
+                    <input id="customAnswer"
+                           maxlength="300"
+                           placeholder="Ваша відповідь...">
+                </div>
+
+                <p id="gameMessage" class="message"></p>
+
+                <button id="submitAnswer">
+                    Відповісти
+                </button>
+            </div>
+        </section>
+
+        <!-- ОЧІКУВАННЯ ВІДПОВІДІ -->
+        <section class="screen" id="answerWaitingScreen">
+            <div class="card">
+                <div class="heart">♡</div>
+                <h2>Відповідь збережена</h2>
+                <p class="description">
+                    Тепер чекаємо на відповідь другого гравця.
+                    Ваші відповіді залишаються таємницею до відкриття.
+                </p>
+                <div class="loader">♡</div>
+                <p id="answerWaitingMessage" class="message">
+                    Очікуємо...
+                </p>
+            </div>
+        </section>
+
+        <!-- ВІДКРИТТЯ ВІДПОВІДЕЙ -->
+        <section class="screen" id="revealScreen">
+            <div class="card">
+                <div class="heart" id="revealHeart">♡</div>
+                <h2 id="revealTitle">Ваші відповіді</h2>
+
+                <div class="answer-reveal">
+                    <p>Твоя відповідь</p>
+                    <div id="myAnswer" class="answer-box"></div>
+                </div>
+
+                <div class="answer-reveal">
+                    <p>Відповідь партнера</p>
+                    <div id="partnerAnswer" class="answer-box"></div>
+                </div>
+
+                <p id="matchMessage" class="message"></p>
+
+                <button id="nextQuestion">
+                    Наступне запитання
+                </button>
+            </div>
+        </section>
+
+        <!-- ФІНАЛ -->
+        <section class="screen" id="resultScreen">
+            <div class="card">
+                <div class="heart">♥</div>
+                <h2>Ваш вечір завершено</h2>
+
+                <p class="description">
+                    Скільки разів ваші думки збіглися?
+                </p>
+
+                <div class="final-score" id="finalScore">
+                    0
+                </div>
+
+                <p id="finalMessage" class="message"></p>
+
+                <div id="answerHistory"></div>
+
+                <button id="playAgain">
+                    Зіграти ще раз ❤️
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            Тільки ви двоє. Тільки ваші вечори.
+        </footer>
+
+    </main>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
